@@ -1,0 +1,30 @@
+{
+  "name": "budget-buddy",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "node --disable-warning=ExperimentalWarning node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000",
+    "import": "node --disable-warning=ExperimentalWarning scripts/import.ts",
+    "reset-password": "node --disable-warning=ExperimentalWarning scripts/reset-password.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.9"
+  }
+}

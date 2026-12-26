@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+# Your financial records never go into Git
+data/*
+!data/.gitkeep
+*.xlsx
+*.db

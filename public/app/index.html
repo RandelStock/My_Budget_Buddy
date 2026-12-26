@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/app/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>My Budget Buddy</title>
+<script src="theme.js"></script>
+<script src="look-engine.js"></script></head><body>
+<div id="splash"><span class="masc" aria-hidden="true"></span><b style="font-size:20px">My Budget Buddy</b><div id="pb"><i></i></div><span class="lbl" id="spl">Counting your coins…</span></div>
+<div id="auth" class="off"><div class="card ac" id="acard"><span class="masc" aria-hidden="true"></span><h1>My Budget Buddy</h1><p class="s" id="asub">Welcome back! Log in to see your money.</p><p class="lbl" style="text-align:center;margin:2px 0 0">Budgeting for students and working people</p>
+<div class="seg"><button type="button" id="tLog" class="on" onclick="mode(0)">Log in</button><button type="button" id="tNew" onclick="mode(1)">Create account</button></div>
+<form id="af" onsubmit="doAuth(event)" novalidate><label id="nmL" class="hide">Your name<input id="anm" autocomplete="nickname" maxlength="40"></label>
+<label>Username<input id="aus" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label>
+<label id="rcL" class="hide">Recovery code<input id="arc" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16"></label>
+<label><span id="pwL">Password</span><span class="pw"><input id="apw" type="password" autocomplete="current-password"><button type="button" class="ic" aria-label="Show password" onclick="peek('apw',this)">👁️</button></span></label>
+<div id="pwm" class="hide"><div class="bar"><i id="pwb" style="width:0"></i></div><span class="lbl" id="pwt">At least 6 characters</span></div>
+<label id="cfL" class="hide">Confirm password<span class="pw"><input id="acf" type="password" autocomplete="new-password"><button type="button" class="ic" aria-label="Show password" onclick="peek('acf',this)">👁️</button></span></label>
+<label class="rem"><input type="checkbox" id="arm" checked>Keep me logged in on this device</label>
+<button class="btn wide" id="ab">Log in</button></form>
+<p class="lnk"><button type="button" class="link" id="fgt" onclick="mode(2)">Forgot password?</button></p>
+<div class="tip">🔒 Your password is scrambled (hashed) before it’s saved. Never reuse your bank or GCash PIN here.</div></div></div>
+<div class="wrap"><div class="top"><span class="masc" role="img" aria-label="Budget Buddy ferrets" onclick="toast('Keep going, you’re doing great! Your ferrets are guarding the coins.','ok')"></span><div><h1>My Budget Buddy</h1><div class="lbl" id="sync">Loading…</div></div><div class="me"><button type="button" class="who" id="who" onclick="acctMd('me')"></button><button class="ic" id="bellb" aria-label="Notifications" title="Notifications" onclick="bell()">🔔<i class="bdg hide" id="bdg"></i></button><button class="ic" id="helpb" aria-label="Help and guides" title="Help and guides" onclick="help()">❓</button><button class="ic" aria-label="Settings" title="Settings" onclick="acctMd()">⚙️</button></div></div>
+<nav id="nav"></nav><main id="main"></main></div><div id="toasts"></div><div id="ov"><div id="md"></div></div><div id="tblk"></div><div id="tip" class="hide" role="dialog" aria-live="polite"></div>
+<script src="api.js"></script>
+<script src="phone-copy.js"></script>
+<script src="budget.js"></script><script src="settings-reports.js"></script></body></html>
