@@ -48,8 +48,4 @@ All calls are `POST /api/<action>` with `{"args": [...]}`. They answer `{"result
 - Old passwords can't be moved because their secret key stays in Google. You create a new login once.
 - SQLite instead of PostgreSQL, and no separate Python or NestJS service, because this runs on one computer for one person. The SQL is kept in `server/`, so moving to PostgreSQL later touches only that folder.
 
-## Next: BeforeYouDo
-1. Calculation engine in `server/`, with tests (cash flow, savings, installments, interest).
-2. Its own tables for decisions, scenarios and branches. It reads the budget and never changes it.
-3. React pages in `app/`: decision steps, what-if sliders, branches, timeline, comparison, PDF.
-4. AI later, if wanted.
+BeforeYouDo is described in [BEFOREYOUDO.md](BEFOREYOUDO.md).

@@ -53,4 +53,27 @@ CREATE VIEW account_balances AS SELECT a.id, a.opening
   - COALESCE((SELECT SUM(s.amount) FROM savings s WHERE s.account = a.name COLLATE NOCASE), 0) AS balance FROM accounts a;
 CREATE VIEW debt_payments AS SELECT d.id, COALESCE((SELECT SUM(t.amount) FROM transactions t WHERE t.type = 'DebtPay' AND t.debt_id = d.id), 0) AS paid FROM debts d;
 `,
+`
+-- BeforeYouDo. Hypothetical only: nothing here is counted in wallets, reports or budgets.
+CREATE TABLE decisions (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, category TEXT NOT NULL, priority TEXT NOT NULL, timeline INTEGER,
+  source TEXT NOT NULL CHECK (source IN ('budget','custom')),
+  base TEXT NOT NULL,            -- JSON: the numbers used, kept as they were on that day
+  guesses TEXT NOT NULL,         -- JSON: which of them are guesses
+  insights TEXT NOT NULL,        -- JSON: the analysis shown for these results
+  chosen TEXT, applied TEXT,     -- scenario you decided on, and what was added to the real budget
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+) STRICT;
+CREATE INDEX decisions_updated ON decisions(updated_at);
+CREATE TABLE scenarios (
+  decision_id TEXT NOT NULL REFERENCES decisions(id) ON DELETE CASCADE, id TEXT NOT NULL, parent_id TEXT, position INTEGER NOT NULL,
+  title TEXT NOT NULL, note TEXT NOT NULL, made TEXT NOT NULL CHECK (made IN ('auto','me')),
+  vars TEXT NOT NULL,            -- JSON: only what differs from the parent
+  guesses TEXT NOT NULL,
+  result TEXT NOT NULL,          -- JSON: calculated by shared/engine.ts when saved
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (decision_id, id),
+  FOREIGN KEY (decision_id, parent_id) REFERENCES scenarios(decision_id, id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED
+) STRICT;
+`,
 ];

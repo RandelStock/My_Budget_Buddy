@@ -312,3 +312,14 @@ FAQ.push(["How do I change what Reports shows?","Tap ⚙️ Settings → <b>Repo
 FAQ.push(["Who can see my photos?","Your photos stay in the database file on this computer. Nothing is uploaded."]);
 FAQ.push(["How do I choose what shows on Home?","Tap ⚙️ Settings → <b>Home</b>. Turn cards on or off, and use the arrows to move them. To hide whole tabs, use Settings → <b>Tabs</b>."]);
 FAQ.push(["How do I change the colors or icons?","Tap ⚙️ Settings, then <b>Look</b> for colors or <b>Icons</b>. In Look, light and dark mode each have their own set, and Quick themes set both at once. In Icons, tap <b>Change</b> on any icon and search for a new one. Each item has a reset button, and there’s a reset-all at the bottom or top."]);
+
+// ===== BEFOREYOUDO (the decision simulator, a separate page in app/beforeyoudo) =====
+// Saves waiting changes first, so the simulator reads your newest numbers.
+function goByd(){if(busy)return setTimeout(goByd,200);const open=()=>{location.href="/beforeyoudo"};S&&snap()!=last?doSave(0,open):open()}
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+const bydCard=id=>`<div class="card byd-card" ${id?`id="${id}"`:""}><h2>🔮 Thinking about a big decision?</h2><p class="s">Try it in BeforeYouDo first. See what buying, waiting or paying monthly does to your money.</p><button class="btn sm" onclick="goByd()">Open BeforeYouDo</button></div>`;
+HOMEC.push(["hbyd","BeforeYouDo"]);MIDC.push("hbyd");CARDD.hbyd="Opens the decision simulator";
+{const h0=homeHold;homeHold=()=>h0()+bydCard("hbyd");const p0=planPage;planPage=()=>p0()+bydCard();
+ const n0=nav;nav=function(){n0();$("nav").insertAdjacentHTML("beforeend",'<button class="bydnav" onclick="goByd()"><span>🔮</span>BeforeYouDo</button>')}}
+CL.unshift({id:"2026-12-byd",d:"Dec 26, 2026",t:"🔮 New: BeforeYouDo",x:"Test a decision before you make it. Compare buying now, waiting, a cheaper option or installments, using your own numbers. Your real records never change unless you say so."});
+FAQ.push(["What is BeforeYouDo?","A place to try decisions, like buying a laptop or taking a loan. It reads your budget, calculates what could happen, and keeps everything apart from your real records. Open it from Home, Plan or the menu."]);

@@ -15,6 +15,11 @@ export function db(): DatabaseSync {
   const d = new DatabaseSync(path);
   d.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
   const at = (d.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+  // An existing database is copied before it is upgraded
+  if (at > 0 && at < migrations.length) {
+    const dir = join(dirname(path), 'backups'), file = join(dir, `before-upgrade-v${at}-${Date.now()}.db`);
+    mkdirSync(dir, { recursive: true }); d.prepare('VACUUM INTO ?').run(file);
+  }
   for (let i = at; i < migrations.length; i++) {
     d.exec('BEGIN IMMEDIATE');
     try { d.exec(migrations[i]); d.exec(`PRAGMA user_version = ${i + 1}`); d.exec('COMMIT'); } catch (e) { d.exec('ROLLBACK'); throw e; }

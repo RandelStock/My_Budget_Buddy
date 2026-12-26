@@ -18,6 +18,12 @@ Start the app and open http://localhost:3000. Choose **Create account** once: yo
 npm run dev
 ```
 
+## Updating to a newer version
+Stop the app and unzip the new version over the old folder. Your `data` folder is not in the zip, so your records stay. Then run `npm install` and `npm run dev`. The database upgrades itself, after saving a copy in `data/backups`.
+
+## BeforeYouDo
+Open it from the menu, Home or Plan. Describe a decision, check your numbers, then explore scenarios, sliders and alternates. Simulations are stored apart from your records. The only step that changes your real budget is **Add it to my real budget**, and it asks first.
+
 ## Commands
 | Command | What it does |
 |---|---|
@@ -34,8 +40,9 @@ npm run dev
 | Folder | What is inside |
 |---|---|
 | `public/app` | The Budget Buddy screens (`budget.js`, `settings-reports.js`, `styles.css`). `api.js` connects them to the server |
-| `app` | Next.js: the `/api/<action>` route, and the home of new React pages |
-| `server` | Business rules: `budget.ts` (records), `auth.ts` (login), `schema.ts` (database), `import-sheet.ts` (import), `buyers.ts` (buyer prices) |
+| `app` | Next.js: the `/api/<action>` route, and the BeforeYouDo pages in `app/beforeyoudo` (React) |
+| `shared` | BeforeYouDo calculations (`engine.ts`) and the rules that write scenarios and insights (`decisions.ts`) |
+| `server` | Business rules: `budget.ts` (records), `auth.ts` (login), `schema.ts` (database), `import-sheet.ts` (import), `buyers.ts` (buyer prices), `context.ts` and `simulator.ts` (BeforeYouDo) |
 | `data` | Your database, backups and workbook. Git ignores everything here |
 | `docs` | What was moved, how, and what comes next |
 

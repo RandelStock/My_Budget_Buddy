@@ -276,3 +276,7 @@ details.fold>summary,details.faq>summary{justify-content:flex-start;gap:8px}deta
 @media(max-width:699px){.snav{grid-template-columns:repeat(5,minmax(0,1fr))}.snav button{font-size:11px}.rseg button{font-size:12px;padding:9px 3px}}
 .sw2{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 nav button.add .msi{color:var(--btnink)!important}
+
+/* BeforeYouDo: in the menu on wide screens. On phones it opens from Home and Plan */
+.bydnav{display:none!important}.byd-card{margin-top:12px}
+@media(min-width:900px){.bydnav{display:flex!important}#nav:has(.bydnav){display:flex;flex-wrap:wrap}}
